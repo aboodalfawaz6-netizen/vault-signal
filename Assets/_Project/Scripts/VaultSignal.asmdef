@@ -1,0 +1,10 @@
+{
+    "name": "VaultSignal",
+    "rootNamespace": "VaultSignal",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

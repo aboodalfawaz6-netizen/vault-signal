@@ -1,0 +1,25 @@
+# Unity'nin yeniden ürettiği klasörler
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Build çıktıları
+/[Bb]uild/
+/[Bb]uilds/
+
+# IDE dosyaları
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

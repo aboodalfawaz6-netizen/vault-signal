@@ -1,0 +1,8 @@
+# Metin dosyaları depoda her bilgisayarda aynı satır sonuyla saklanır
+* text=auto eol=lf
+
+# İkili dosyalar: Git içeriğine dokunmaz
+*.png binary
+*.jpg binary
+*.wav binary
+*.ttf binary

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29b6f9a2b99f0bc4cb4c5757e9b8440f, type: 3}
+  m_Name: WardenStats
+  m_EditorClassIdentifier: VaultSignal::VaultSignal.WardenStatsSO
+  maxHealth: 3
+  moveSpeed: 2
+  turnSpeed: 360
+  viewRange: 6
+  viewAngle: 90
+  patrolWaitTime: 1
+  loseSightTime: 0.6
+  searchDuration: 3
+  chaseSpeed: 4
+  attackRange: 1.1
+  attackReach: 1.4
+  attackDamage: 1
+  attackWindup: 0.4
+  attackCooldown: 1
