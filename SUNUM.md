@@ -13,8 +13,9 @@
 | 7 | **EMP** | Q'ya bas. Lambalar, lazerler ve vizörler kapanır, ekran dalgalanır. | `EmpGadget`, `IDisruptable` |
 | 8 | **Ses yemi** | F ile at. Muhafız rotasını bırakıp sese gider. | `DecoyLauncher`, `Decoy` |
 | 9 | **Uyarlanan müzik** | Yakalan. Ritim bozulmadan davul katmanı girer, kurtulunca çıkar. | `AdaptiveMusic` |
-| 10 | **Kilitlenme finali** | Sektör 2'de son çekirdeği al. Siren, kırmızı ışık ve geri sayım başlar. | `LockdownDirector` |
-| 11 | **Tekrar oynanabilirlik** | Çekirdek yerleri değişir, üç zorluk, S–D derece ve rekor var. | `RandomSpot`, `DifficultySO`, `ScoreCalculator` |
+| 10 | **Kilitlenme finali** | Sektör 4'te son çekirdeği al. Siren, kırmızı ışık ve geri sayım başlar. | `LockdownDirector` |
+| 11 | **Dört farklı sektör** | Her sektör yeni bir zorluk getirir: siper, dar koridor, drone, iki kapılı kasa. | `ExitZone`, `Door`, `Switch` |
+| 12 | **Tekrar oynanabilirlik** | Çekirdek yerleri değişir, üç zorluk, S–D derece ve rekor var. | `RandomSpot`, `DifficultySO`, `ScoreCalculator` |
 
 ## Beş dakikalık akış
 

@@ -4,11 +4,17 @@ Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Yeraltı kasasına sız, çeki
 
 **Unity 6.3 LTS** (6000.3.30f1) · URP 2D · Input System · C#
 
+**Hazırlayanlar:** abdulatif favaz, Mert
+
 ![Ana menü](Docs/menu.jpg)
 
 | Yapay zekâ görünümü (F1) | Ekip hâlinde saldırı | Drone nişan alıyor |
 |---|---|---|
 | ![YZ görünümü](Docs/yapay-zeka.jpg) | ![Ekip](Docs/ekip.jpg) | ![Drone](Docs/drone.jpg) |
+
+| Sektör 3: Laboratuvar | Sektör 4: Ana Kasa |
+|---|---|
+| ![Laboratuvar](Docs/sektor-3.jpg) | ![Ana Kasa](Docs/sektor-4.jpg) |
 
 | Sessiz etkisizleştirme | EMP | Zafer |
 |---|---|---|
@@ -18,7 +24,7 @@ Sunumda gösterilecek özellikler ve olası sorular: [SUNUM.md](SUNUM.md)
 
 ## Çalıştırma
 
-**Oyun:** `Builds/Windows/VaultSignal.exe` dosyasını aç. Klasörün tamamı gereklidir; `.exe` tek başına çalışmaz. Kurulum gerekmez.
+**Oyun:** `Builds/Windows/VaultSignal.exe` dosyasını aç. Klasörün tamamı gereklidir; `.exe` tek başına çalışmaz. Kurulum gerekmez. `Builds/` klasörü GitHub deposunda yoktur, teslim ZIP'inin içindedir.
 
 **Yavaş bilgisayarda:** Ayarlar → Görüntü kalitesi → Düşük. Işık gölgelerini kapatır, en büyük kazancı bu sağlar.
 
@@ -45,9 +51,16 @@ Sunumda gösterilecek özellikler ve olası sorular: [SUNUM.md](SUNUM.md)
 1. Muhafızların görüş konisinden ve lamba ışığından uzak dur. Karanlıkta daha yavaş fark edilirsin.
 2. Koşarsan ses çıkar. Mavi halka sesin nereye ulaştığını gösterir; Shift ile sızmak sessizdir.
 3. Şalteri bul, kapıyı aç, sektördeki bütün çekirdekleri topla. Yerleri her oyunda değişir.
-4. Çıkışa ulaş. Sektör 2'de son çekirdek alınınca tesis kilitlenir ve geri sayım başlar.
+4. Çıkışa ulaş, sıradaki sektör açılır. Sektör 4'te son çekirdek alınınca tesis kilitlenir ve geri sayım başlar.
 
-**Kaybetme:** canın biterse veya geri sayım dolarsa. **Kazanma:** Sektör 2'nin tahliye noktasına ulaşırsan. Sonunda süre, alarm, hasar ve gizli veriye göre puan ve S–D arası derece alırsın.
+**Kaybetme:** canın biterse veya geri sayım dolarsa. **Kazanma:** Sektör 4'ün tahliye noktasına ulaşırsan. Sonunda süre, alarm, hasar ve gizli veriye göre puan ve S–D arası derece alırsın.
+
+| Sektör | Düşman | Yeni zorluk |
+|---|---:|---|
+| 1 – Depo Katı | 4 | Siper, şalter ve kapıyı öğretir |
+| 2 – Güvenlik Katı | 5 | Dar koridorlar, kesişen devriyeler, iki lazer |
+| 3 – Laboratuvar | 6 | Üç drone, lazerli oda girişleri; her odanın ikinci bir yolu var |
+| 4 – Ana Kasa | 7 | İki şalter, iki kapı, üç lazer; sonunda kilitlenme ve kaçış |
 
 | Zorluk | Can | EMP | Ses yemi | Kaçış süresi | Muhafızlar |
 |---|---:|---:|---:|---:|---|
@@ -62,7 +75,7 @@ Sunumda gösterilecek özellikler ve olası sorular: [SUNUM.md](SUNUM.md)
 | **NPC yapay zekâsı** | 25 | Warden 5 durumlu, Drone 6 durumlu (uyarı çizgisi, kaçış ve alarm dahil). Menzil, açı ve `Physics2D.Linecast` ile görüş. Kendi yazdığımız ızgara A*. Fark etme göstergesi, duyma, olasılık haritasıyla arama, ekip hâlinde kuşatma. Ayarlar ScriptableObject'te. | [WardenBrain](Assets/_Project/Scripts/AI/Warden/WardenBrain.cs), [SentinelBrain](Assets/_Project/Scripts/AI/Sentinel/SentinelBrain.cs), [VisionSensor](Assets/_Project/Scripts/AI/Perception/VisionSensor.cs), [EnemyAwareness](Assets/_Project/Scripts/AI/Perception/EnemyAwareness.cs), [AStarPathfinder](Assets/_Project/Scripts/AI/Pathfinding/AStarPathfinder.cs), [SuspicionMap](Assets/_Project/Scripts/AI/Squad/SuspicionMap.cs), [SquadCoordinator](Assets/_Project/Scripts/AI/Squad/SquadCoordinator.cs) |
 | **Oyuncu hissi** | 15 | Yalnızca yeni Input System. Hızlanma/yavaşlama eğrisi, 0,15 sn dash buffer, hitstop, kamera sarsıntısı, ekranda kontrol ipuçları. | [PlayerInputReader](Assets/_Project/Scripts/Player/PlayerInputReader.cs), [PlayerMotor](Assets/_Project/Scripts/Player/PlayerMotor.cs), [InputBuffer](Assets/_Project/Scripts/Player/InputBuffer.cs), [TimeController](Assets/_Project/Scripts/Core/TimeController.cs), [CameraShake](Assets/_Project/Scripts/Feedback/CameraShake.cs) |
 | **Oyun döngüsü** | 10 | MainMenu → Playing ⇄ Paused → Victory / GameOver → anında yeniden başlama. | [GameStateManager](Assets/_Project/Scripts/Core/GameStateManager.cs), [SceneLoader](Assets/_Project/Scripts/Core/SceneLoader.cs), [ExitZone](Assets/_Project/Scripts/Mission/ExitZone.cs), [LockdownDirector](Assets/_Project/Scripts/Mission/LockdownDirector.cs) |
-| **Seviye tasarımı** | 10 | İki Tilemap sektörü. Sektör 1 siperi yazısız, mimariyle öğretir. Sektör 2'de dar koridorlar, kesişen devriyeler, iki lazer ve kilitlenme finali var. | [Sector_01](Assets/_Project/Scenes/Sector_01.unity), [Sector_02](Assets/_Project/Scenes/Sector_02.unity), [BlobTile](Assets/_Project/Scripts/Level/BlobTile.cs) |
+| **Seviye tasarımı** | 10 | Dört Tilemap sektörü (ödev iki istiyor). Sektör 1 siperi yazısız, mimariyle öğretir. Sektör 2 daha dar ve zor: kesişen devriyeler, lazerler. Sektör 3 drone ağırlıklı laboratuvar. Sektör 4 iç içe halkalı kasa ve kilitlenme finali. | [Sector_01](Assets/_Project/Scenes/Sector_01.unity), [Sector_02](Assets/_Project/Scenes/Sector_02.unity), [Sector_03](Assets/_Project/Scenes/Sector_03.unity), [Sector_04](Assets/_Project/Scenes/Sector_04.unity), [BlobTile](Assets/_Project/Scripts/Level/BlobTile.cs) |
 | **2D fizik ve etkileşim** | 8 | 7 özel layer ve çarpışma matrisi. Şalter/kapı, çekirdek, lazer, kırılabilir siper, EMP hücresi, gizli veri. | [Interactables](Assets/_Project/Scripts/Interactables), [PlayerInteractor](Assets/_Project/Scripts/Player/PlayerInteractor.cs), Project Settings → Physics 2D |
 | **UI / HUD** | 8 | Can, çekirdek, alarm ve görünürlük event ile güncellenir. Zorluk seçimi, ayarlar, nasıl oynanır, duraklatma ve sonuç ekranları klavye ve gamepad ile gezilir. | [UI/Hud](Assets/_Project/Scripts/UI/Hud), [MenuScreens](Assets/_Project/Scripts/UI/MenuScreens.cs), [StatePanel](Assets/_Project/Scripts/UI/StatePanel.cs) |
 | **Görsel ve animasyon** | 7 | Tek stilde özgün görseller, dinamik 2D ışık ve gölge, ıslak zemin, sis. Parçalı karakter iskeleti; Animator'da bekleme, yürüme, koşma, dash, saldırı, etkisizleştirme, etkileşim, darbe, sersemleme, zafer, ölüm. | [Animations](Assets/_Project/Art/Animations), [PlayerAnimator](Assets/_Project/Scripts/Animation/PlayerAnimator.cs), [Shaders](Assets/_Project/Art/Shaders) |
@@ -158,7 +171,7 @@ Assets/
     ├── Data/        ScriptableObject ayarları
     ├── Input/       GameControls.inputactions
     ├── Prefabs/     Player, Enemies, Combat, Interactables, Environment, Effects, Systems, UI
-    ├── Scenes/      MainMenu, Sector_01, Sector_02
+    ├── Scenes/      MainMenu, Sector_01 … Sector_04
     └── Scripts/     AI, Animation, Audio, Combat, Core, Data, Feedback, Interactables, Level, Mission, Player, UI
 ```
 
@@ -188,9 +201,9 @@ Test bilgisayarı: RTX 2060, 12 iş parçacığı, Windows 11. Ölçüm yeri Sek
 
 - [x] Windows build'i 0 hata, 0 uyarı
 - [x] Build'de ana menüden zafere tam geçiş, kayıtta hata yok
-- [x] 15 otomatik senaryo: fark edilme, ölüm, etkisizleştirme, EMP, ses yemi, sızma, arama, drone, tam oyun, geri sayımla kaybetme, menüler, ekip, lazer ve siper, müzik, ekran oranları
+- [x] 18 otomatik senaryo: fark edilme, ölüm, etkisizleştirme, EMP, ses yemi, sızma, arama, drone, dört sektörlük tam oyun, geri sayımla kaybetme, yeni sektörlerin devriyeleri, kapı ipucu, menüler, ekip, lazer ve siper, müzik, ekran oranları
 - [x] 4:3, 16:10, 16:9 ve 21:9 ekran görüntüleri incelendi
-- [x] Denge: gizlenmeden koşan bir bot Ajan zorluğunda her iki sektörde de üç denemenin üçünde kaybetti
+- [x] Denge: gizlenmeden koşan bir bot Ajan zorluğunda Sektör 1 ve 2'de 3/3, Sektör 3'te 5/6, Sektör 4'te 6/6 kaybetti
 - [x] Eski `Input` sınıfı kullanılmıyor
 - [ ] Gerçek gamepad ile denendi (yalnızca sanal gamepad kullanıldı)
 - [ ] Oynanış süresi bir insanla ölçüldü (hedef 5–10 dakika)
