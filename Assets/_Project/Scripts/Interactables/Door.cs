@@ -1,16 +1,22 @@
+using System.Collections;
 using UnityEngine;
 
 namespace VaultSignal
 {
     /// <summary>
-    /// Güvenlik kapısı. Kapalıyken yolu, görüşü ve mermiyi keser (Obstacle layer).
+    /// Çift kanatlı güvenlik kapısı. Kapalıyken yolu, görüşü ve mermiyi keser (Obstacle layer).
     /// Yalnızca açılır; kapanabilseydi üstünde duran karakteri sıkıştırabilirdi.
     /// </summary>
     public class Door : MonoBehaviour
     {
         [SerializeField] private GridObstacle obstacle;
-        [SerializeField] private SpriteRenderer view;
-        [SerializeField] private Sprite openSprite;
+        [Tooltip("Yukarı ve aşağı kayan iki kanat.")]
+        [SerializeField] private Transform upperLeaf;
+        [SerializeField] private Transform lowerLeaf;
+        [SerializeField, Min(0f)] private float slideDistance = 0.94f;
+        [SerializeField, Min(0.05f)] private float slideTime = 0.6f;
+        [SerializeField] private SpriteRenderer[] lamps;
+        [SerializeField] private Color openColor = Color.green;
 
         private bool isOpen;
 
@@ -18,11 +24,24 @@ namespace VaultSignal
         public void Open()
         {
             if (isOpen) return;
-
             isOpen = true;
-            view.sprite = openSprite;
+            foreach (SpriteRenderer lamp in lamps) lamp.color = openColor;
+            GameEvents.RaiseSoundAt(SoundId.DoorOpen, transform.position);
             obstacle.Clear();
-            GameEvents.RaiseSound(SoundId.DoorOpen);
+            StartCoroutine(Slide());
+        }
+
+        private IEnumerator Slide()
+        {
+            Vector3 upperStart = upperLeaf.localPosition;
+            Vector3 lowerStart = lowerLeaf.localPosition;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / slideTime)
+            {
+                Vector3 offset = Vector3.up * (Mathf.SmoothStep(0f, 1f, t) * slideDistance);
+                upperLeaf.localPosition = upperStart + offset;
+                lowerLeaf.localPosition = lowerStart - offset;
+                yield return null;
+            }
         }
     }
 }

@@ -11,6 +11,9 @@ namespace VaultSignal
     {
         private const float MaxLifetime = 5f; // Bir şeye çarpmazsa sahnede birikmesin.
 
+        [Tooltip("Çarptığı yerde çıkan kıvılcım.")]
+        [SerializeField] private GameObject impactEffect;
+
         private Vector2 direction;
         private int damage;
 
@@ -18,6 +21,7 @@ namespace VaultSignal
         {
             direction = launchDirection;
             damage = hitDamage;
+            transform.rotation = Quaternion.LookRotation(Vector3.forward, direction); // Uzun kenarı uçuş yönüne.
             GetComponent<Rigidbody2D>().linearVelocity = direction * speed;
             Destroy(gameObject, MaxLifetime);
         }
@@ -29,6 +33,7 @@ namespace VaultSignal
                 target.TakeDamage(new DamageInfo(damage, direction));
             }
 
+            Instantiate(impactEffect, transform.position, Quaternion.LookRotation(Vector3.forward, -direction));
             Destroy(gameObject); // Duvara çarpsa da yok olur.
         }
     }

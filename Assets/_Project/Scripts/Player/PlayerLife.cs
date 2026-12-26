@@ -8,10 +8,9 @@ namespace VaultSignal
     /// </summary>
     public class PlayerLife : MonoBehaviour
     {
-        [SerializeField] private PlayerStatsSO stats;
         [SerializeField] private Health health;
 
-        private void Awake() => health.Initialize(stats.MaxHealth);
+        private void Awake() => health.Initialize(GameSession.Difficulty.PlayerHealth);
 
         private void OnEnable()
         {
@@ -29,6 +28,7 @@ namespace VaultSignal
 
         private void HandleDamaged(DamageInfo damage)
         {
+            GameSession.Stats.damage += damage.Amount;
             AnnounceHealth();
             GameEvents.RaiseSound(SoundId.PlayerHurt);
         }

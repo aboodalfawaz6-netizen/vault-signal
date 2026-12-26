@@ -10,6 +10,9 @@ namespace VaultSignal
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private PlayerMotor motor;
         [SerializeField] private MeleeStrike melee;
+        [SerializeField] private StealthTakedown takedown;
+        [Tooltip("Savrulan bıçağın bıraktığı ışık izi.")]
+        [SerializeField] private GameObject slashPrefab;
 
         private float nextAttackTime;
 
@@ -25,7 +28,11 @@ namespace VaultSignal
             if (Time.time < nextAttackTime) return;
 
             nextAttackTime = Time.time + stats.AttackCooldown;
+            // Arkasından yakalanan habersiz düşman tek hamlede etkisizleşir; normal vuruş gerekmez.
+            if (takedown.TryExecute()) return;
+
             melee.Strike(motor.Facing, stats.AttackReach, stats.AttackDamage);
+            Instantiate(slashPrefab, transform.position, Quaternion.LookRotation(Vector3.forward, motor.Facing), transform);
             Attacked?.Invoke();
             GameEvents.RaiseSound(SoundId.Swing);
         }
