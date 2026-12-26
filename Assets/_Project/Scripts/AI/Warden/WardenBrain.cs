@@ -20,18 +20,19 @@ namespace VaultSignal
 
         protected override void BuildStateMachine()
         {
-            var chase = new ChaseState(this, stats);
-            var attack = new AttackState(this, stats, melee, telegraph);
+            var squad = FindFirstObjectByType<SquadCoordinator>();
+            var chase = new ChaseState(this, stats, squad);
+            var attack = new AttackState(this, stats, melee, telegraph, squad);
 
-            machine.AddTransition(patrol, chase, () => SeesPlayer);
-            machine.AddTransition(patrol, search, () => IsAlerted);
+            machine.AddTransition(patrol, chase, () => Awareness.SeesPlayer);
+            machine.AddTransition(patrol, search, () => Awareness.IsAlerted);
 
-            machine.AddTransition(chase, attack, () => SeesPlayer && DistanceToPlayer <= stats.AttackRange);
-            machine.AddTransition(chase, search, () => HasLostPlayer);
+            machine.AddTransition(chase, attack, () => Awareness.SeesPlayer && DistanceToPlayer <= stats.AttackRange);
+            machine.AddTransition(chase, search, () => Awareness.HasLostPlayer);
 
-            machine.AddTransition(attack, chase, () => !SeesPlayer || DistanceToPlayer > stats.AttackRange * LeaveRangeFactor);
+            machine.AddTransition(attack, chase, () => !Awareness.SeesPlayer || DistanceToPlayer > stats.AttackRange * LeaveRangeFactor);
 
-            machine.AddTransition(search, chase, () => SeesPlayer);
+            machine.AddTransition(search, chase, () => Awareness.SeesPlayer);
             machine.AddTransition(search, patrol, () => search.IsFinished);
         }
     }

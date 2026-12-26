@@ -30,7 +30,7 @@ namespace VaultSignal
             HasFled = true;
             endTime = Time.time + stats.FleeDuration;
 
-            bool hasAlly = alarm.Raise(enemy.LastKnownPosition, stats.AlarmRadius, out Vector2 allyPosition);
+            bool hasAlly = alarm.Raise(enemy.Awareness.LastKnownPosition, stats.AlarmRadius, out Vector2 allyPosition);
             destination = hasAlly ? allyPosition : FindRetreatPoint();
         }
 
@@ -45,7 +45,7 @@ namespace VaultSignal
 
         private Vector2 FindRetreatPoint()
         {
-            return enemy.Follower.FindRetreatPoint(enemy.LastKnownPosition, RetreatStep);
+            return enemy.Follower.FindRetreatPoint(enemy.Awareness.LastKnownPosition, RetreatStep);
         }
 
         public void Exit() { }

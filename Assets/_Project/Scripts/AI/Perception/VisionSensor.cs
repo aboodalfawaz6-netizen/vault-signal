@@ -19,6 +19,7 @@ namespace VaultSignal
         public Vector2 LookDirection { get; private set; }
 
         public float ViewAngle => stats.ViewAngle;
+        public float ViewRange => stats.ViewRange;
 
         private void Awake() => LookDirection = startDirection.normalized;
 
@@ -45,16 +46,26 @@ namespace VaultSignal
             Collider2D target = Physics2D.OverlapCircle(eye, stats.ViewRange, targetLayers);
             if (target == null) return false;
 
-            // 2) Açı: hedef koninin içinde mi? Toplam açının yarısı sağa, yarısı sola.
+            // 2) ve 3): açı ve görüş hattı.
             Vector2 candidate = target.bounds.center;
-            if (Vector2.Angle(LookDirection, candidate - eye) > stats.ViewAngle / 2f) return false;
-
-            // 3) Görüş hattı: aradaki ilk duvara çarpan bir ışın var mı?
-            RaycastHit2D wall = Physics2D.Linecast(eye, candidate, blockingLayers);
-            if (wall.collider != null) return false;
+            if (!CanSee(candidate)) return false;
 
             targetPosition = candidate;
             return true;
+        }
+
+        /// <summary>Verilen nokta şu an görüş konisinin içinde ve önü açık mı?</summary>
+        public bool CanSee(Vector2 point)
+        {
+            Vector2 eye = transform.position;
+            Vector2 toPoint = point - eye;
+            if (toPoint.sqrMagnitude > stats.ViewRange * stats.ViewRange) return false;
+
+            // Toplam açının yarısı sağa, yarısı sola.
+            if (Vector2.Angle(LookDirection, toPoint) > stats.ViewAngle / 2f) return false;
+
+            // Görüş hattı: aradaki ilk duvara çarpan bir ışın var mı?
+            return Physics2D.Linecast(eye, point, blockingLayers).collider == null;
         }
 
         /// <summary>Verilen yönde duvara kadar (en fazla menzil kadar) görülebilen mesafe.</summary>

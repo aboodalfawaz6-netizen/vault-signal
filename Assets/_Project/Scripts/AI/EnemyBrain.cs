@@ -4,46 +4,54 @@ using UnityEngine;
 namespace VaultSignal
 {
     /// <summary>
-    /// İki düşmanın ortak kısmı: oyuncu hakkında bildiklerini tutar ve state machine'i çalıştırır.
+    /// İki düşmanın ortak kısmı: state machine'i çalıştırır ve durumların kullandığı parçaları sunar.
     /// Hangi durumların olduğunu ve geçiş kurallarını alt sınıf (Warden, Sentinel) belirler.
     /// </summary>
-    public abstract class EnemyBrain : MonoBehaviour, IAlertable
+    [RequireComponent(typeof(EnemyAwareness))]
+    public abstract class EnemyBrain : MonoBehaviour, IDisruptable
     {
+        [SerializeField] private EnemyAwareness awareness;
         [SerializeField] private VisionSensor vision;
         [SerializeField] private PathFollower follower;
         [SerializeField] private Health health;
+
         [Tooltip("Sahnedeki devriye rotası.")]
         [SerializeField] private PatrolRoute route;
 
         protected readonly StateMachine machine = new StateMachine();
         protected PatrolState patrol;
         protected SearchState search;
+        protected StunnedState stunned;
 
         private AlertLevel announcedAlert = AlertLevel.Calm;
-        private float lastSeenTime = float.NegativeInfinity; // Hiç görmedi
+        private float disruptedUntil;
 
         /// <summary>Vuruş veya ateş anı. Animasyon bunu dinler.</summary>
         public event Action Attacked;
 
         // Durumların kullandığı parçalar
+        public EnemyAwareness Awareness => awareness;
         public VisionSensor Vision => vision;
         public PathFollower Follower => follower;
         public Health Health => health;
         public Vector2 Position => transform.position;
+        public float DistanceToPlayer => Vector2.Distance(Position, awareness.LastKnownPosition);
 
-        // Oyuncu hakkında bilinenler
-        public bool SeesPlayer { get; private set; }
-        public bool IsAlerted { get; private set; }
-        public Vector2 LastKnownPosition { get; private set; }
-        public bool HasLostPlayer => Time.time - lastSeenTime > Stats.LoseSightTime;
-        public float DistanceToPlayer => Vector2.Distance(Position, LastKnownPosition);
+        /// <summary>F1 görünümünde düşmanın üstünde yazar.</summary>
+        public string StateName => machine.Current == null ? "-" : machine.Current.GetType().Name.Replace("State", "");
+
+        public bool IsDisrupted => Time.time < disruptedUntil;
+
+        /// <summary>Oyuncudan habersiz veya sersemlemiş: sessizce etkisizleştirilebilir.</summary>
+        public bool IsUnaware => machine.Current == patrol || machine.Current == stunned;
 
         public AlertLevel Alert
         {
             get
             {
                 if (machine.Current == patrol) return AlertLevel.Calm;
-                return machine.Current == search ? AlertLevel.Suspicious : AlertLevel.Hostile;
+                bool isUnsure = machine.Current == search || machine.Current == stunned;
+                return isUnsure ? AlertLevel.Suspicious : AlertLevel.Hostile;
             }
         }
 
@@ -55,8 +63,14 @@ namespace VaultSignal
         private void Awake()
         {
             health.Initialize(Stats.MaxHealth);
+            awareness.Initialize(Stats);
             patrol = new PatrolState(this, Stats, route);
-            search = new SearchState(this, Stats);
+            search = new SearchState(this, Stats, FindFirstObjectByType<SuspicionMap>());
+            stunned = new StunnedState(this);
+
+            // İlk eklenen geçiş en önceliklidir: EMP her davranışı keser.
+            machine.AddTransitionFromAny(stunned, () => IsDisrupted && machine.Current != stunned);
+            machine.AddTransition(stunned, search, () => !IsDisrupted);
             BuildStateMachine();
         }
 
@@ -70,6 +84,7 @@ namespace VaultSignal
         {
             health.Damaged -= HandleDamaged;
             health.Died -= HandleDied;
+            machine.Current?.Exit(); // Ölen düşman haritadaki ve ekipteki yerini bırakır.
             AnnounceAlert(AlertLevel.Calm); // Ölen düşman alarmı açık bırakmasın.
         }
 
@@ -78,7 +93,7 @@ namespace VaultSignal
         // Sıra: önce algıla, sonra karar ver ve uygula.
         private void Update()
         {
-            Sense();
+            awareness.Tick();
             machine.Tick();
             AnnounceAlert(Alert);
         }
@@ -87,7 +102,6 @@ namespace VaultSignal
         private void AnnounceAlert(AlertLevel level)
         {
             if (level == announcedAlert) return;
-
             announcedAlert = level;
             GameEvents.RaiseEnemyAlertChanged(this, level);
         }
@@ -95,45 +109,20 @@ namespace VaultSignal
         /// <summary>Saldırı durumları, vurdukları anda çağırır.</summary>
         public void NotifyAttacked() => Attacked?.Invoke();
 
-        private void Sense()
-        {
-            SeesPlayer = vision.TrySeeTarget(out Vector2 position);
-            if (!SeesPlayer) return;
+        /// <summary>IDisruptable: EMP. Zırhlı muhafız drone'dan daha kısa süre etkilenir.</summary>
+        public void Disrupt(float duration) => disruptedUntil = Time.time + duration * Stats.EmpSensitivity;
 
-            LastKnownPosition = position;
-            lastSeenTime = Time.time;
-        }
+        public void LookAtPlayer() => vision.TurnTowards(awareness.LastKnownPosition - Position);
 
-        /// <summary>IAlertable: alarm veya darbe, düşmana bakması gereken yeri söyler.</summary>
-        public void ReceiveAlert(Vector2 lastKnownPosition)
-        {
-            if (SeesPlayer) return; // Kendi gözü daha güncel bilgi veriyor.
-
-            LastKnownPosition = lastKnownPosition;
-            IsAlerted = true;
-        }
-
-        public void ClearAlert() => IsAlerted = false;
-
-        public void LookAtPlayer() => vision.TurnTowards(LastKnownPosition - Position);
         public void LookAlongPath() => vision.TurnTowards(follower.Direction);
 
         // Arkadan vurulan düşman, darbenin geldiği yöne bakmaya gider.
-        private void HandleDamaged(DamageInfo damage) => ReceiveAlert(Position - damage.Direction);
+        private void HandleDamaged(DamageInfo damage) => awareness.ReceiveAlert(Position - damage.Direction);
 
         private void HandleDied()
         {
-            GameEvents.RaiseSound(SoundId.EnemyDown);
+            GameEvents.RaiseSoundAt(SoundId.EnemyDown, Position);
             Destroy(gameObject);
         }
-
-#if UNITY_EDITOR
-        // Scene görünümünde düşmanın üstünde aktif durumun adı yazar. Build'e girmez.
-        private void OnDrawGizmos()
-        {
-            if (machine.Current == null) return;
-            UnityEditor.Handles.Label(transform.position + Vector3.up, machine.Current.GetType().Name);
-        }
-#endif
     }
 }

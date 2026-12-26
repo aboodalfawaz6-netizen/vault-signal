@@ -28,9 +28,9 @@ namespace VaultSignal
             enemy.LookAtPlayer();
 
             float distance = enemy.DistanceToPlayer;
-            Vector2 player = enemy.LastKnownPosition;
+            Vector2 player = enemy.Awareness.LastKnownPosition;
 
-            if (!enemy.SeesPlayer || distance > stats.PreferredDistance + stats.DistanceTolerance)
+            if (!enemy.Awareness.SeesPlayer || distance > stats.PreferredDistance + stats.DistanceTolerance)
             {
                 enemy.Follower.MoveTo(player, stats.CombatSpeed); // Uzak veya görünmüyor: yaklaş.
             }

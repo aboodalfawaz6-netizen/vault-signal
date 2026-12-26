@@ -19,6 +19,8 @@ namespace VaultSignal
 
         private bool[,] walkable;
 
+        public Vector2Int Size => size;
+
         private void Awake()
         {
             walkable = new bool[size.x, size.y];

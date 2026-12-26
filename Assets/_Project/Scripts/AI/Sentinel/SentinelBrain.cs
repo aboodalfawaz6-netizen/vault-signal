@@ -24,14 +24,14 @@ namespace VaultSignal
             machine.AddTransitionFromAny(flee, () => !flee.HasFled && Health.Fraction <= stats.FleeThreshold);
             machine.AddTransition(flee, engage, () => flee.IsFinished);
 
-            machine.AddTransition(patrol, engage, () => SeesPlayer);
-            machine.AddTransition(patrol, search, () => IsAlerted);
+            machine.AddTransition(patrol, engage, () => Awareness.SeesPlayer);
+            machine.AddTransition(patrol, search, () => Awareness.IsAlerted);
 
-            machine.AddTransition(engage, aim, () => SeesPlayer && engage.IsReadyToFire);
-            machine.AddTransition(engage, search, () => HasLostPlayer);
+            machine.AddTransition(engage, aim, () => Awareness.SeesPlayer && engage.IsReadyToFire);
+            machine.AddTransition(engage, search, () => Awareness.HasLostPlayer);
             machine.AddTransition(aim, engage, () => aim.IsFinished);
 
-            machine.AddTransition(search, engage, () => SeesPlayer);
+            machine.AddTransition(search, engage, () => Awareness.SeesPlayer);
             machine.AddTransition(search, patrol, () => search.IsFinished);
         }
     }

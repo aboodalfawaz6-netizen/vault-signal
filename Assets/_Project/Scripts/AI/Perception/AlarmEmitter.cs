@@ -21,7 +21,7 @@ namespace VaultSignal
             float ownDistance = Vector2.Distance(origin, playerPosition);
             float bestDistance = float.MaxValue;
             allyPosition = origin;
-            GameEvents.RaiseSound(SoundId.Alarm);
+            GameEvents.RaiseSoundAt(SoundId.Alarm, origin);
 
             // Ses gibi yayılır: duvarlar alarmı kesmez, bu yüzden raycast yok.
             foreach (Collider2D other in Physics2D.OverlapCircleAll(origin, radius, alertLayers))

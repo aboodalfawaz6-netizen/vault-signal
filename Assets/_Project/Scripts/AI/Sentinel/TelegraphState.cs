@@ -45,7 +45,7 @@ namespace VaultSignal
             Projectile projectile = Object.Instantiate(stats.ProjectilePrefab, enemy.Position, Quaternion.identity);
             projectile.Launch(direction, stats.ProjectileSpeed, stats.ProjectileDamage);
             enemy.NotifyAttacked();
-            GameEvents.RaiseSound(SoundId.Shot);
+            GameEvents.RaiseSoundAt(SoundId.Shot, enemy.Position);
         }
 
         public void Exit() => telegraph.Hide();

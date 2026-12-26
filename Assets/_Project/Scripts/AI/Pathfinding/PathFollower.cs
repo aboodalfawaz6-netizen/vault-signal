@@ -7,7 +7,7 @@ namespace VaultSignal
     /// A* yolunu ister ve düşmanı bu yol üzerinde yürütür.
     /// Düşmanın Rigidbody2D hızını yazan TEK sınıf budur.
     /// </summary>
-    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(CrowdSpacing))]
     public class PathFollower : MonoBehaviour
     {
         // Noktaya bu kadar yaklaşınca sıradakine geçilir. Tam üstüne basmayı beklersek
@@ -19,6 +19,7 @@ namespace VaultSignal
 
         private readonly List<Vector2> path = new List<Vector2>();
         private Rigidbody2D body;
+        private CrowdSpacing crowd;
         private GridMap grid;
         private int nextPoint; // path içinde sıradaki noktanın indeksi
         private float speed;
@@ -29,12 +30,20 @@ namespace VaultSignal
         /// <summary>Gidilecek nokta kaldı mı? Varınca veya yol yoksa false olur.</summary>
         public bool IsMoving => nextPoint < path.Count;
 
+        /// <summary>F1 görünümü için: kalan yol noktaları.</summary>
+        public IReadOnlyList<Vector2> Path => path;
+        public int NextPoint => nextPoint;
+
+        /// <summary>Anlık hız. Yürüme animasyonu bununla hızlanır.</summary>
+        public float CurrentSpeed => body.linearVelocity.magnitude;
+
         /// <summary>Son yürüme yönü (uzunluğu 1). Dururken de korunur.</summary>
         public Vector2 Direction { get; private set; } = Vector2.down;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            crowd = GetComponent<CrowdSpacing>();
             // Sahnede tek ızgara var. Bir kez, Awake'te aranır; Update içinde arama yapılmaz.
             grid = FindFirstObjectByType<GridMap>();
         }
@@ -78,12 +87,12 @@ namespace VaultSignal
 
             if (!IsMoving)
             {
-                body.linearVelocity = Vector2.zero;
+                body.linearVelocity = crowd.GetPush(); // Dururken de arkadaşına yer açar.
                 return;
             }
 
             Direction = (path[nextPoint] - body.position).normalized;
-            body.linearVelocity = Direction * speed;
+            body.linearVelocity = Direction * speed + crowd.GetPush();
         }
 
         // Yalnızca Scene görünümünde: kalan yolu çizer.

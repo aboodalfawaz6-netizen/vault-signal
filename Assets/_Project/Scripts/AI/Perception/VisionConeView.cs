@@ -9,6 +9,7 @@ namespace VaultSignal
     [RequireComponent(typeof(MeshFilter))]
     public class VisionConeView : MonoBehaviour
     {
+        private const float EdgeFade = 0.25f;
         private const int RayCount = 40; // Koni kaç ışınla taranır
 
         [SerializeField] private VisionSensor vision;
@@ -30,8 +31,11 @@ namespace VaultSignal
         private void LateUpdate()
         {
             Color color = enemyView.CurrentColor;
+            float alpha = enemyView.IsDark ? 0f : this.alpha;
             color.a = alpha;
             colors[0] = color;
+            Color edgeColor = color;
+            edgeColor.a = alpha * EdgeFade; // Uca doğru solar; menzil sınırı yumuşak görünür.
 
             for (int i = 0; i < RayCount; i++)
             {
@@ -40,7 +44,7 @@ namespace VaultSignal
                 Vector2 direction = Quaternion.Euler(0f, 0f, angle) * vision.LookDirection;
 
                 vertices[i + 1] = direction * vision.GetSightDistance(direction);
-                colors[i + 1] = color;
+                colors[i + 1] = edgeColor;
             }
 
             mesh.vertices = vertices;
