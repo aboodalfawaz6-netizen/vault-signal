@@ -27,8 +27,15 @@ namespace VaultSignal
             isOpen = true;
             foreach (SpriteRenderer lamp in lamps) lamp.color = openColor;
             GameEvents.RaiseSoundAt(SoundId.DoorOpen, transform.position);
+            GameEvents.RaiseMessage("Kapı açıldı");
             obstacle.Clear();
             StartCoroutine(Slide());
+        }
+
+        // Oyuncu kilitli kapıya dokununca ne yapacağını öğrenir. Açılınca collider kapanır, burası çalışmaz.
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (collision.gameObject.TryGetComponent(out PlayerMotor _)) GameEvents.RaiseMessage("Kapı kilitli. Şalteri bul");
         }
 
         private IEnumerator Slide()
