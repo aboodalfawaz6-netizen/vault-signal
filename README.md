@@ -4,7 +4,7 @@ Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Yeraltı kasasına sız, çeki
 
 **Unity 6.3 LTS** (6000.3.30f1) · URP 2D · Input System · C#
 
-**Hazırlayanlar:** abdulatif favaz, Mert
+**Hazırlayanlar:** abdulatif favaz, Mert Erten
 
 ![Ana menü](Docs/menu.jpg)
 
