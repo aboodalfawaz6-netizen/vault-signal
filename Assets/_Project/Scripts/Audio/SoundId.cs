@@ -16,6 +16,19 @@ namespace VaultSignal
         Break,
         Victory,
         GameOver,
-        EnemyDown // Sona eklendi: araya eklemek SoundLibrary'deki kayıtları kaydırırdı.
+        EnemyDown,
+        // Yeniler hep sona eklenir: araya eklemek SoundLibrary'deki kayıtları kaydırırdı.
+        SneakStep,
+        Emp,
+        Throw,
+        Decoy,
+        Takedown,
+        Intel,
+        CellPickup,
+        Interact,
+        Siren,
+        UiMove,
+        UiSelect,
+        Stamp
     }
 }
