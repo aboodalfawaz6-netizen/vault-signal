@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81d08f2795147f45960acdc758027a8, type: 3}
+  m_Name: Difficulty_3_Hayalet
+  m_EditorClassIdentifier: VaultSignal::VaultSignal.DifficultySO
+  displayName: Hayalet
+  description: "Keskin g\xF6zl\xFC, h\u0131zl\u0131 muhaf\u0131zlar. 3 can, 1 EMP,
+    1 ses yemi, k\u0131sa ka\xE7\u0131\u015F s\xFCresi."
+  detectionSpeed: 1.5
+  chaseSpeed: 1.1
+  playerHealth: 3
+  empCharges: 1
+  decoyCharges: 1
+  escapeTime: 42
+  scoreMultiplier: 1.5

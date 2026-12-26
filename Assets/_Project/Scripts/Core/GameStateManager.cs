@@ -17,6 +17,7 @@ namespace VaultSignal
         {
             GameEvents.PauseRequested += TogglePause;
             GameEvents.PlayerDied += HandlePlayerDied;
+            GameEvents.MissionFailed += HandleMissionFailed;
             GameEvents.MissionCompleted += HandleMissionCompleted;
         }
 
@@ -24,6 +25,7 @@ namespace VaultSignal
         {
             GameEvents.PauseRequested -= TogglePause;
             GameEvents.PlayerDied -= HandlePlayerDied;
+            GameEvents.MissionFailed -= HandleMissionFailed;
             GameEvents.MissionCompleted -= HandleMissionCompleted;
         }
 
@@ -37,6 +39,7 @@ namespace VaultSignal
         }
 
         private void HandlePlayerDied() => TryChangeState(GameState.GameOver);
+        private void HandleMissionFailed(string reason) => TryChangeState(GameState.GameOver);
         private void HandleMissionCompleted() => TryChangeState(GameState.Victory);
 
         private void TryChangeState(GameState next)

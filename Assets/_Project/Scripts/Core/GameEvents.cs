@@ -21,6 +21,20 @@ namespace VaultSignal
         public static event Action<AlertLevel> AlertLevelChanged; // tüm düşmanların en yükseği
         public static event Action<string> PromptChanged; // boş metin = ipucunu gizle
         public static event Action<SoundId> SoundRequested;
+        public static event Action<SoundId, Vector2> SoundRequestedAt; // dünyadaki bir noktadan gelen ses
+        public static event Action<Vector2, float> NoiseMade;      // konum, duyulma yarıçapı
+        public static event Action<Vector2, float, float> EmpFired; // merkez, yarıçap, süre
+        public static event Action<float> VisibilityChanged;       // 0 = karanlıkta, 1 = tam ışıkta
+        public static event Action<int> EmpChargesChanged;
+        public static event Action<int> DecoyChargesChanged;
+        public static event Action EmpCellCollected;
+        public static event Action IntelCollected;
+        public static event Action EnemyTakenDown;                 // arkadan, sessizce
+        public static event Action LockdownStarted;
+        public static event Action<float> LockdownTimeChanged;     // kalan saniye
+        public static event Action<string> MissionFailed;          // kaybetme nedeni
+        public static event Action<string> MessageShown;           // kısa bilgi yazısı
+        public static event Action DebugViewToggled;
 
         // Bir event'i yalnızca tanımlandığı sınıf tetikleyebilir; dışarıya bu metotları açıyoruz.
         // "?." : hiç abone yoksa event null'dır, bu durumda çağrı atlanır.
@@ -36,6 +50,20 @@ namespace VaultSignal
         public static void RaiseAlertLevelChanged(AlertLevel level) => AlertLevelChanged?.Invoke(level);
         public static void RaisePromptChanged(string prompt) => PromptChanged?.Invoke(prompt);
         public static void RaiseSound(SoundId sound) => SoundRequested?.Invoke(sound);
+        public static void RaiseSoundAt(SoundId sound, Vector2 position) => SoundRequestedAt?.Invoke(sound, position);
+        public static void RaiseNoise(Vector2 position, float radius) => NoiseMade?.Invoke(position, radius);
+        public static void RaiseEmpFired(Vector2 center, float radius, float duration) => EmpFired?.Invoke(center, radius, duration);
+        public static void RaiseVisibilityChanged(float visibility) => VisibilityChanged?.Invoke(visibility);
+        public static void RaiseEmpChargesChanged(int charges) => EmpChargesChanged?.Invoke(charges);
+        public static void RaiseDecoyChargesChanged(int charges) => DecoyChargesChanged?.Invoke(charges);
+        public static void RaiseEmpCellCollected() => EmpCellCollected?.Invoke();
+        public static void RaiseIntelCollected() => IntelCollected?.Invoke();
+        public static void RaiseEnemyTakenDown() => EnemyTakenDown?.Invoke();
+        public static void RaiseLockdownStarted() => LockdownStarted?.Invoke();
+        public static void RaiseLockdownTimeChanged(float seconds) => LockdownTimeChanged?.Invoke(seconds);
+        public static void RaiseMissionFailed(string reason) => MissionFailed?.Invoke(reason);
+        public static void RaiseMessage(string text) => MessageShown?.Invoke(text);
+        public static void RaiseDebugViewToggled() => DebugViewToggled?.Invoke();
 
         // Projede "domain reload" kapalı: statik alanlar Play'e her girişte sıfırlanmaz.
         // Önceki oturumdan kalan aboneleri bu yüzden kendimiz temizliyoruz.
@@ -54,6 +82,20 @@ namespace VaultSignal
             AlertLevelChanged = null;
             PromptChanged = null;
             SoundRequested = null;
+            SoundRequestedAt = null;
+            NoiseMade = null;
+            EmpFired = null;
+            VisibilityChanged = null;
+            EmpChargesChanged = null;
+            DecoyChargesChanged = null;
+            EmpCellCollected = null;
+            IntelCollected = null;
+            EnemyTakenDown = null;
+            LockdownStarted = null;
+            LockdownTimeChanged = null;
+            MissionFailed = null;
+            MessageShown = null;
+            DebugViewToggled = null;
         }
     }
 }

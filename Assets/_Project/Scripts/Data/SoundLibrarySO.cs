@@ -11,7 +11,8 @@ namespace VaultSignal
         public struct Entry
         {
             public SoundId id;
-            public AudioClip clip;
+            [Tooltip("Birden fazlaysa her seferinde rastgele biri çalar; tekrar hissi azalır.")]
+            public AudioClip[] clips;
             [Range(0f, 1f)] public float volume;
         }
 

@@ -17,9 +17,15 @@ MonoBehaviour:
   turnSpeed: 360
   viewRange: 8
   viewAngle: 100
+  nearDetectionTime: 0.15
+  farDetectionTime: 1.7
+  detectionDecay: 0.35
+  suspicionThreshold: 0.5
+  empSensitivity: 1.3
   patrolWaitTime: 1
   loseSightTime: 0.6
-  searchDuration: 3
+  searchSpeed: 3
+  searchDuration: 13
   combatSpeed: 3
   preferredDistance: 4.5
   distanceTolerance: 1

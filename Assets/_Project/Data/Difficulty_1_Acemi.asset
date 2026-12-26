@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81d08f2795147f45960acdc758027a8, type: 3}
+  m_Name: Difficulty_1_Acemi
+  m_EditorClassIdentifier: VaultSignal::VaultSignal.DifficultySO
+  displayName: "\xC7aylak"
+  description: "Muhaf\u0131zlar yava\u015F fark eder ve yava\u015F ko\u015Far. 7
+    can, 3 EMP, 3 ses yemi, uzun ka\xE7\u0131\u015F s\xFCresi."
+  detectionSpeed: 0.6
+  chaseSpeed: 0.88
+  playerHealth: 7
+  empCharges: 3
+  decoyCharges: 3
+  escapeTime: 75
+  scoreMultiplier: 0.7

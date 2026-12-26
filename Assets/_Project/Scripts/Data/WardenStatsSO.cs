@@ -9,6 +9,11 @@ namespace VaultSignal
         [Header("Takip")]
         [SerializeField, Min(0f)] private float chaseSpeed = 4f;
 
+        [Tooltip("Oyuncuyu görünce bağırdığında sesin ulaştığı mesafe. 0 = bağırmaz.")]
+        [SerializeField, Min(0f)] private float shoutRadius = 9f;
+        [Tooltip("İki bağırma arasındaki en kısa süre (sn).")]
+        [SerializeField, Min(0f)] private float shoutCooldown = 6f;
+
         [Header("Yakın saldırı")]
         [Tooltip("Oyuncu bu mesafeye girince saldırı başlar.")]
         [SerializeField, Min(0.1f)] private float attackRange = 1.1f;
@@ -21,6 +26,8 @@ namespace VaultSignal
         [SerializeField, Min(0.1f)] private float attackCooldown = 1f;
 
         public float ChaseSpeed => chaseSpeed;
+        public float ShoutRadius => shoutRadius;
+        public float ShoutCooldown => shoutCooldown;
         public float AttackRange => attackRange;
         public float AttackReach => attackReach;
         public int AttackDamage => attackDamage;
