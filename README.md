@@ -1,57 +1,91 @@
 # Vault Signal
 
-Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Güvenlik tesisine sız, çekirdekleri çal, muhafızlara yakalanmadan tahliye noktasına ulaş.
+Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Yeraltı kasasına sız, çekirdekleri çal, tesis kilitlenmeden kaç.
 
 **Unity 6.3 LTS** (6000.3.30f1) · URP 2D · Input System · C#
 
-| Ana menü | Patrol Warden | Scanner Drone |
+![Ana menü](Docs/menu.jpg)
+
+| Yapay zekâ görünümü (F1) | Ekip hâlinde saldırı | Drone nişan alıyor |
 |---|---|---|
-| ![Ana menü](Docs/menu.png) | ![Warden saldırısı](Docs/warden.png) | ![Drone görüş konisi](Docs/drone.png) |
+| ![YZ görünümü](Docs/yapay-zeka.jpg) | ![Ekip](Docs/ekip.jpg) | ![Drone](Docs/drone.jpg) |
+
+| Sessiz etkisizleştirme | EMP | Zafer |
+|---|---|---|
+| ![Etkisizleştirme](Docs/etkisizlestirme.jpg) | ![EMP](Docs/emp.jpg) | ![Zafer](Docs/zafer.jpg) |
+
+Sunumda gösterilecek özellikler ve olası sorular: [SUNUM.md](SUNUM.md)
 
 ## Çalıştırma
 
-**Build:** `Builds/Windows/VaultSignal.exe` dosyasını aç. Klasörün tamamı gereklidir; `.exe` tek başına çalışmaz.
+**Oyun:** `Builds/Windows/VaultSignal.exe` dosyasını aç. Klasörün tamamı gereklidir; `.exe` tek başına çalışmaz. Kurulum gerekmez.
 
-**Unity'de:** Projeyi 6000.3.30f1 ile aç, `Assets/_Project/Scenes/MainMenu` sahnesini aç, Play'e bas.
+**Yavaş bilgisayarda:** Ayarlar → Görüntü kalitesi → Düşük. Işık gölgelerini kapatır, en büyük kazancı bu sağlar.
 
-**Yeniden build almak için:** File → Build Profiles → Windows → Build. `Builds/` klasörü git'e eklenmez.
+**Unity'de:** Projeyi 6000.3.30f1 ile aç, `Assets/_Project/Scenes/MainMenu` sahnesini aç, Play'e bas. İlk açılışta Unity paketleri indirir, bu yüzden internet gerekir.
+
+**Yeniden build almak için:** File → Build Profiles → Windows → Build.
 
 ## Kontroller
 
 | İşlem | Klavye / Fare | Gamepad |
 |---|---|---|
 | Hareket | WASD / Ok tuşları | Sol çubuk |
-| Dash | Space | A |
-| Saldırı | J / Sol tık | X |
+| Sız (sessiz yürü) | Shift | LT |
+| Dash | Boşluk | A |
+| Saldır / arkadan etkisizleştir | J / Sol tık | X |
 | Etkileşim | E | Y |
+| EMP | Q | RB |
+| Ses yemi | F / Sağ tık | LB |
 | Duraklat | Esc | Start |
-| Menüde gezinme / seçme | Ok tuşları / Enter | Sol çubuk / A |
+| Yapay zekâ görünümü | F1 | Select |
 
 ## Oynanış
 
-1. Muhafızların görüş konisinden kaç. Duvarlar ve siperler görüşü keser.
-2. Şalteri bul (E), kilitli kapıyı aç.
-3. Sektördeki tüm çekirdekleri topla. Çıkış karesi kırmızıdan yeşile döner.
-4. Çıkışa ulaş. Sektör 1'den sonra Sektör 2 gelir, orası bitince kazanırsın.
+1. Muhafızların görüş konisinden ve lamba ışığından uzak dur. Karanlıkta daha yavaş fark edilirsin.
+2. Koşarsan ses çıkar. Mavi halka sesin nereye ulaştığını gösterir; Shift ile sızmak sessizdir.
+3. Şalteri bul, kapıyı aç, sektördeki bütün çekirdekleri topla. Yerleri her oyunda değişir.
+4. Çıkışa ulaş. Sektör 2'de son çekirdek alınınca tesis kilitlenir ve geri sayım başlar.
 
-Düşman rengi durumunu gösterir: kendi rengi = devriyede, sarı = arıyor, kırmızı = saldırıyor.
+**Kaybetme:** canın biterse veya geri sayım dolarsa. **Kazanma:** Sektör 2'nin tahliye noktasına ulaşırsan. Sonunda süre, alarm, hasar ve gizli veriye göre puan ve S–D arası derece alırsın.
+
+| Zorluk | Can | EMP | Ses yemi | Kaçış süresi | Muhafızlar |
+|---|---:|---:|---:|---:|---|
+| Çaylak | 7 | 3 | 3 | 75 sn | Yavaş fark eder, yavaş koşar |
+| Ajan | 5 | 2 | 2 | 55 sn | Dengeli |
+| Hayalet | 3 | 1 | 1 | 42 sn | Hızlı fark eder, hızlı koşar |
 
 ## Rubrik eşleştirmesi
 
 | Kriter | Puan | Nasıl karşılandı | Nerede |
 |---|---:|---|---|
-| **NPC yapay zekâsı** | 25 | Warden 4 durumlu: Patrol, Chase, Attack, Search. Drone 5 durumlu: Patrol, Engage, Telegraph, Flee, Search. Menzil, açı ve `Physics2D.Linecast` ile görüş. Kendi yazdığımız ızgara A*. Tüm ayarlar ScriptableObject'te. | [WardenBrain](Assets/_Project/Scripts/AI/Warden/WardenBrain.cs), [SentinelBrain](Assets/_Project/Scripts/AI/Sentinel/SentinelBrain.cs), [VisionSensor](Assets/_Project/Scripts/AI/Perception/VisionSensor.cs), [AStarPathfinder](Assets/_Project/Scripts/AI/Pathfinding/AStarPathfinder.cs), [WardenStats](Assets/_Project/Data/WardenStats.asset), [SentinelStats](Assets/_Project/Data/SentinelStats.asset) |
+| **NPC yapay zekâsı** | 25 | Warden 5 durumlu, Drone 6 durumlu (uyarı çizgisi, kaçış ve alarm dahil). Menzil, açı ve `Physics2D.Linecast` ile görüş. Kendi yazdığımız ızgara A*. Fark etme göstergesi, duyma, olasılık haritasıyla arama, ekip hâlinde kuşatma. Ayarlar ScriptableObject'te. | [WardenBrain](Assets/_Project/Scripts/AI/Warden/WardenBrain.cs), [SentinelBrain](Assets/_Project/Scripts/AI/Sentinel/SentinelBrain.cs), [VisionSensor](Assets/_Project/Scripts/AI/Perception/VisionSensor.cs), [EnemyAwareness](Assets/_Project/Scripts/AI/Perception/EnemyAwareness.cs), [AStarPathfinder](Assets/_Project/Scripts/AI/Pathfinding/AStarPathfinder.cs), [SuspicionMap](Assets/_Project/Scripts/AI/Squad/SuspicionMap.cs), [SquadCoordinator](Assets/_Project/Scripts/AI/Squad/SquadCoordinator.cs) |
 | **Oyuncu hissi** | 15 | Yalnızca yeni Input System. Hızlanma/yavaşlama eğrisi, 0,15 sn dash buffer, hitstop, kamera sarsıntısı, ekranda kontrol ipuçları. | [PlayerInputReader](Assets/_Project/Scripts/Player/PlayerInputReader.cs), [PlayerMotor](Assets/_Project/Scripts/Player/PlayerMotor.cs), [InputBuffer](Assets/_Project/Scripts/Player/InputBuffer.cs), [TimeController](Assets/_Project/Scripts/Core/TimeController.cs), [CameraShake](Assets/_Project/Scripts/Feedback/CameraShake.cs) |
-| **Oyun döngüsü** | 10 | MainMenu → Playing ⇄ Paused → Victory / GameOver → anında yeniden başlama. | [GameStateManager](Assets/_Project/Scripts/Core/GameStateManager.cs), [SceneLoader](Assets/_Project/Scripts/Core/SceneLoader.cs), [ExitZone](Assets/_Project/Scripts/Mission/ExitZone.cs) |
-| **Seviye tasarımı** | 10 | İki Tilemap sektörü. Sektör 1 siperi yazısız, mimariyle öğretir. Sektör 2'de dar koridorlar, kesişen devriyeler, daha çok düşman ve lazer var. | [Sector_01](Assets/_Project/Scenes/Sector_01.unity), [Sector_02](Assets/_Project/Scenes/Sector_02.unity), [Rule Tile](Assets/_Project/Art/Tiles/Wall.asset) |
-| **2D fizik ve etkileşim** | 8 | 7 özel layer ve çarpışma matrisi. Kapı/şalter, çekirdek, lazer ve kırılabilir siper. | [Interactables](Assets/_Project/Scripts/Interactables), [PlayerInteractor](Assets/_Project/Scripts/Player/PlayerInteractor.cs), Project Settings → Physics 2D |
-| **UI / HUD** | 8 | Can, çekirdek, alarm ve etkileşim ipucu event ile güncellenir, `Update` kullanılmaz. Menüler klavye ve gamepad ile gezilir. | [HudView](Assets/_Project/Scripts/UI/HudView.cs), [StatePanel](Assets/_Project/Scripts/UI/StatePanel.cs), [AlertTracker](Assets/_Project/Scripts/AI/AlertTracker.cs) |
-| **Görsel ve animasyon** | 7 | Tek stilde özgün görseller. Animator'da Idle, Run, Dash, Attack, Hit. Vuruş, ölüm, kırılma, toplama ve dash parçacıkları. | [Animations](Assets/_Project/Art/Animations), [PlayerAnimator](Assets/_Project/Scripts/Animation/PlayerAnimator.cs), [HitEffects](Assets/_Project/Scripts/Feedback/HitEffects.cs) |
-| **Ses** | 5 | Döngülü müzik, 14 efekt. Müzik ve efekt düzeyi AudioMixer ile ayrı ayarlanır ve kaydedilir. | [AudioManager](Assets/_Project/Scripts/Audio/AudioManager.cs), [VolumeSettings](Assets/_Project/Scripts/Audio/VolumeSettings.cs), [VaultMixer](Assets/_Project/Audio/VaultMixer.mixer) |
-| **Mimari** | 7 | Tek sorumluluklu küçük scriptler (en uzunu 139 satır), event'ler, arayüzler, ScriptableObject verisi. `Update` içinde `Find` / `GetComponent` yok. | [GameEvents](Assets/_Project/Scripts/Core/GameEvents.cs), [IDamageable](Assets/_Project/Scripts/Core/IDamageable.cs), [IInteractable](Assets/_Project/Scripts/Core/IInteractable.cs), [Data](Assets/_Project/Scripts/Data) |
+| **Oyun döngüsü** | 10 | MainMenu → Playing ⇄ Paused → Victory / GameOver → anında yeniden başlama. | [GameStateManager](Assets/_Project/Scripts/Core/GameStateManager.cs), [SceneLoader](Assets/_Project/Scripts/Core/SceneLoader.cs), [ExitZone](Assets/_Project/Scripts/Mission/ExitZone.cs), [LockdownDirector](Assets/_Project/Scripts/Mission/LockdownDirector.cs) |
+| **Seviye tasarımı** | 10 | İki Tilemap sektörü. Sektör 1 siperi yazısız, mimariyle öğretir. Sektör 2'de dar koridorlar, kesişen devriyeler, iki lazer ve kilitlenme finali var. | [Sector_01](Assets/_Project/Scenes/Sector_01.unity), [Sector_02](Assets/_Project/Scenes/Sector_02.unity), [BlobTile](Assets/_Project/Scripts/Level/BlobTile.cs) |
+| **2D fizik ve etkileşim** | 8 | 7 özel layer ve çarpışma matrisi. Şalter/kapı, çekirdek, lazer, kırılabilir siper, EMP hücresi, gizli veri. | [Interactables](Assets/_Project/Scripts/Interactables), [PlayerInteractor](Assets/_Project/Scripts/Player/PlayerInteractor.cs), Project Settings → Physics 2D |
+| **UI / HUD** | 8 | Can, çekirdek, alarm ve görünürlük event ile güncellenir. Zorluk seçimi, ayarlar, nasıl oynanır, duraklatma ve sonuç ekranları klavye ve gamepad ile gezilir. | [UI/Hud](Assets/_Project/Scripts/UI/Hud), [MenuScreens](Assets/_Project/Scripts/UI/MenuScreens.cs), [StatePanel](Assets/_Project/Scripts/UI/StatePanel.cs) |
+| **Görsel ve animasyon** | 7 | Tek stilde özgün görseller, dinamik 2D ışık ve gölge, ıslak zemin, sis. Parçalı karakter iskeleti; Animator'da bekleme, yürüme, koşma, dash, saldırı, etkisizleştirme, etkileşim, darbe, sersemleme, zafer, ölüm. | [Animations](Assets/_Project/Art/Animations), [PlayerAnimator](Assets/_Project/Scripts/Animation/PlayerAnimator.cs), [Shaders](Assets/_Project/Art/Shaders) |
+| **Ses** | 5 | Alarma göre katmanları değişen müzik, ortam sesi, yöne ve uzaklığa göre efektler. Müzik ve efekt düzeyi AudioMixer ile ayrı ayarlanır ve saklanır. | [AdaptiveMusic](Assets/_Project/Scripts/Audio/AdaptiveMusic.cs), [AudioManager](Assets/_Project/Scripts/Audio/AudioManager.cs), [VolumeSettings](Assets/_Project/Scripts/Audio/VolumeSettings.cs) |
+| **Mimari** | 7 | Tek sorumluluklu 135 küçük script (en uzunu 144 satır), event'ler, arayüzler, ScriptableObject verisi. `Update` içinde `Find` / `GetComponent` yok. | [GameEvents](Assets/_Project/Scripts/Core/GameEvents.cs), [IDamageable](Assets/_Project/Scripts/Core/IDamageable.cs), [IDisruptable](Assets/_Project/Scripts/Core/IDisruptable.cs), [Data](Assets/_Project/Scripts/Data) |
 | **Build ve README** | 5 | Windows build'i hata ve uyarı vermeden alındı ve çalıştırıldı. | `Builds/Windows/`, bu dosya |
 
-## Yapay zekâ
+## Algoritmalar
+
+**Görüş** üç adımda kontrol edilir, ucuzdan pahalıya: menzil → açı → görüş hattı (ışın).
+
+**Fark etme göstergesi** oyuncu görüldükçe dolar. Yakında ve ışıkta hızlı, uzakta, karanlıkta ve sızarken yavaş dolar. Yarısını geçince muhafız bakmaya gelir, dolunca kovalar.
+
+**A\*** en ucuz kareyi seçerek ilerler (`f = g + h`). Çapraz adımda duvar köşesinden geçmez. Kapı açılınca veya siper kırılınca yalnızca o bölge yeniden taranır.
+
+**Olasılık haritası** muhafızların "oyuncu nerede olabilir?" tahminidir:
+1. İpucu gelen kare 1 olur.
+2. Olasılık zamanla komşu karelere yayılır, çünkü oyuncu yürümüş olabilir.
+3. Bakılıp boş bulunan kare 0 olur, kalanlar toplamı 1 yapacak kadar büyür (Bayes).
+
+Her muhafız en olası boş bölgeyi kendine ayırır; böylece ekip alanı paylaşarak tarar.
+
+**Kuşatma:** İlk muhafız doğrudan koşar, diğerleri 60° yandan dolaşır. Ayrılma kuralı (boids) üst üste binmelerini önler.
 
 ### Patrol Warden
 
@@ -59,12 +93,14 @@ Düşman rengi durumunu gösterir: kendi rengi = devriyede, sarı = arıyor, kı
 stateDiagram-v2
     [*] --> Patrol
     Patrol --> Chase: oyuncuyu gördü
-    Patrol --> Search: alarm aldı veya vuruldu
+    Patrol --> Search: ses, alarm veya darbe
     Chase --> Attack: saldırı menzilinde
     Chase --> Search: gözden kaybetti
     Attack --> Chase: menzilden çıktı
     Search --> Chase: tekrar gördü
     Search --> Patrol: arama bitti
+    Stunned --> Search: EMP bitti
+    note right of Stunned: EMP her durumdan buraya geçirir
 ```
 
 ### Scanner Drone
@@ -73,22 +109,19 @@ stateDiagram-v2
 stateDiagram-v2
     [*] --> Patrol
     Patrol --> Engage: oyuncuyu gördü
-    Patrol --> Search: alarm aldı veya vuruldu
+    Patrol --> Search: ses, alarm veya darbe
     Engage --> Telegraph: ateşe hazır
     Telegraph --> Engage: ateş etti
     Engage --> Search: gözden kaybetti
     Search --> Engage: tekrar gördü
     Search --> Patrol: arama bitti
     Flee --> Engage: kaçış bitti
+    Stunned --> Search: EMP bitti
     note right of Flee
         Canı yarıya inince her durumdan
         geçilir (bir kez): alarm verir, kaçar
     end note
 ```
-
-**Görüş** üç adımda kontrol edilir, ucuzdan pahalıya: menzil → açı → görüş hattı.
-
-**A\*** en ucuz kareyi seçerek ilerler (`f = g + h`). Çapraz adımda duvar köşesinden geçmez. Kapı açılınca veya siper kırılınca yalnızca o bölge yeniden taranır.
 
 ## Mimari
 
@@ -100,9 +133,9 @@ flowchart LR
     Mission[MissionTracker / ExitZone] --> Events
     Events --> State[GameStateManager]
     State --> Events
-    Events --> UI[HudView / StatePanel]
-    Events --> Audio[AudioManager]
-    Events --> Feel[TimeController / CameraShake]
+    Events --> UI[Hud / StatePanel]
+    Events --> Audio[AudioManager / AdaptiveMusic]
+    Events --> Feel[TimeController / CameraShake / PostFx]
 ```
 
 Olayı üreten script, onu kimin dinlediğini bilmez. Her değerin de tek sahibi vardır:
@@ -117,47 +150,61 @@ Olayı üreten script, onu kimin dinlediğini bilmez. Her değerin de tek sahibi
 ### Klasörler
 
 ```text
-Assets/_Project/
-├── Art/         Sprite, tile, animasyon, materyal, yazı tipi
-├── Audio/       Müzik, efektler, AudioMixer
-├── Data/        ScriptableObject ayarları
-├── Input/       GameControls.inputactions
-├── Prefabs/     Player, Enemies, Combat, Interactables, Effects, Systems, UI
-├── Scenes/      MainMenu, Sector_01, Sector_02, Sandbox (deneme sahnesi, build'de yok)
-└── Scripts/     AI, Animation, Audio, Combat, Core, Data, Feedback, Interactables, Mission, Player, UI
+Assets/
+├── Settings/        Üç kalite düzeyinin URP ayarları
+└── _Project/
+    ├── Art/         Görsel, tile, animasyon, materyal, shader, yazı tipi
+    ├── Audio/       Müzik, ortam, efektler, AudioMixer
+    ├── Data/        ScriptableObject ayarları
+    ├── Input/       GameControls.inputactions
+    ├── Prefabs/     Player, Enemies, Combat, Interactables, Environment, Effects, Systems, UI
+    ├── Scenes/      MainMenu, Sector_01, Sector_02
+    └── Scripts/     AI, Animation, Audio, Combat, Core, Data, Feedback, Interactables, Level, Mission, Player, UI
 ```
 
 ### Ayarlar nerede?
 
 | Değiştirmek istediğin | Dosya (`Assets/_Project/Data/`) |
 |---|---|
-| Hız, dash, buffer, can, saldırı | `PlayerStats` |
-| Warden görüşü, hızı, saldırısı | `WardenStats` |
+| Hız, dash, sızma, saldırı | `PlayerStats` |
+| Warden görüşü, hızı, saldırısı, bağırması | `WardenStats` |
 | Drone mesafesi, ateşi, kaçışı, alarmı | `SentinelStats` |
+| EMP, ses yemi, etkisizleştirme | `GadgetStats` |
+| Zorluk düzeyleri | `Difficulty_1`, `_2`, `_3` |
 | Hitstop ve sarsıntı | `FeedbackSettings` |
 | Ses dosyaları ve düzeyleri | `SoundLibrary` |
 
-## Teslim kontrol listesi
+## Testler ve ölçümler
+
+Test bilgisayarı: RTX 2060, 12 iş parçacığı, Windows 11. Ölçüm yeri Sektör 2'nin ortası, dikey eşitleme kapalı.
+
+| Kalite (1920×1080) | Ortalama FPS |
+|---|---:|
+| Düşük | 287 |
+| Orta | 180 |
+| Yüksek | 164 |
+
+2560×1440 kadar piksel işlenince (Yüksek) hız yaklaşık 140 FPS oldu. Bellek kullanımı yaklaşık 100 MB.
 
 - [x] Windows build'i 0 hata, 0 uyarı
-- [x] Build'de ana menüden zafere tam geçiş, oyun kaydında hata yok
-- [x] Ölünce yeniden başlama: can, zaman ve durum sıfırlanıyor
-- [x] Menüler klavye ile ve sanal gamepad ile gezildi
-- [x] Ses ayarı mixer'ı değiştiriyor ve kaydediliyor
+- [x] Build'de ana menüden zafere tam geçiş, kayıtta hata yok
+- [x] 15 otomatik senaryo: fark edilme, ölüm, etkisizleştirme, EMP, ses yemi, sızma, arama, drone, tam oyun, geri sayımla kaybetme, menüler, ekip, lazer ve siper, müzik, ekran oranları
+- [x] 4:3, 16:10, 16:9 ve 21:9 ekran görüntüleri incelendi
+- [x] Denge: gizlenmeden koşan bir bot Ajan zorluğunda her iki sektörde de üç denemenin üçünde kaybetti
 - [x] Eski `Input` sınıfı kullanılmıyor
-- [ ] Gerçek gamepad ile denendi
-- [ ] Oynanış süresi ölçüldü (hedef 5–10 dakika)
-- [ ] Ses düzeyleri kulakla kontrol edildi
+- [ ] Gerçek gamepad ile denendi (yalnızca sanal gamepad kullanıldı)
+- [ ] Oynanış süresi bir insanla ölçüldü (hedef 5–10 dakika)
+- [ ] Ses dengesi kulakla kontrol edildi (dosyalarda patlama olmadığı ölçüldü)
+- [ ] Başka bir bilgisayarda denendi
 
 ## Bilinen sınırlar
 
-- Kayıt sistemi yok; oyun kapanınca baştan başlanır. Yalnızca ses ayarı saklanır.
+- Oyun ortasında kayıt yok. Ayarlar ve en iyi puanlar saklanır.
 - Can her sektörün başında yenilenir.
-- Müzik sahne değişince baştan başlar.
 - macOS build'i alınmadı.
 
 ## Kaynaklar
 
-- Görseller, ses efektleri ve müzik bu proje için kodla üretildi.
-- Yazı tipi: Liberation Sans, SIL Open Font License ([lisans](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt)).
+- Görseller, animasyonlar, ses efektleri ve müzik bu proje için kodla üretildi.
+- Yazı tipleri: Oswald (SIL Open Font License), Roboto (Apache License 2.0). Lisans metinleri `Assets/_Project/Art/Fonts/` klasöründe.
 - Unity paketleri: URP, Input System, 2D Tilemap, 2D Tilemap Extras, uGUI / TextMesh Pro.
