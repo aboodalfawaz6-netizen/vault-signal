@@ -11,11 +11,23 @@ AnimatorOverrideController:
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 4ae400f5365c83b4ca01f6473e773ade, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 32749f8e2fad03141a4ae1296e572c0a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 99e18ceaa5984244c9ee396b687899d7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a19263cfd135e394e8f5f6714d6f3401, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: f63717dce5c2f2342a3fdaeb476bb76b, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 0b8b0a6f72cad8c45845e25ff5a4ba63, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: d9a333cf5a37dab42922739ef0e71241, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: 3892c987ffde64247a2a6f3d70f6ee0d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a333288f60f6a2141ab9562c21d451e3, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: 7154a591907b6cd43b45f6dbb46570dc, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 086370e6506925d4ebac5a4d6c43eb07, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 551841bee9411fd4a86aa359fee199fd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a333288f60f6a2141ab9562c21d451e3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: aeb2d9caa7b002049b9fd790e5a7b039, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a333288f60f6a2141ab9562c21d451e3, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: af2d2c0a82133c8458dbe761415abd1e, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: f9b9028490274484abf882f68e2d7542, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 563a1b10a3a39aa49bb7ec9390869710, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3949fa18bf0f924469e12c97f819f419, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f3e3345122ddc2a4db499351d66a6d37, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a333288f60f6a2141ab9562c21d451e3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2d58f3bf8e2a0a84cbf8a5552020e970, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a333288f60f6a2141ab9562c21d451e3, type: 2}

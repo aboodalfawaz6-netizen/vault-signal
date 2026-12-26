@@ -18,7 +18,11 @@ namespace VaultSignal
         private void OnEnable() => GameEvents.HitLanded += StartShake;
         private void OnDisable() => GameEvents.HitLanded -= StartShake;
 
-        private void StartShake() => remaining = feedback.ShakeDuration;
+        // Sarsıntı bazı oyuncuları rahatsız eder; ayarlardan kapatılabilir.
+        private void StartShake()
+        {
+            if (GameSettings.IsShakeOn) remaining = feedback.ShakeDuration;
+        }
 
         private void LateUpdate()
         {

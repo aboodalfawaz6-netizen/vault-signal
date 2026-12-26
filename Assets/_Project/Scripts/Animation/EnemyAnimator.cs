@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace VaultSignal
 {
-    /// <summary>Warden ve Drone'da olanları Animator'a aktarır. Animasyonları AnimatorOverrideController seçer.</summary>
+    /// <summary>Warden ve Drone'da olanları Animator'a aktarır. Drone'un klipleri AnimatorOverrideController'dadır.</summary>
     public class EnemyAnimator : MonoBehaviour
     {
         [SerializeField] private Animator animator;
@@ -20,9 +20,11 @@ namespace VaultSignal
             brain.Health.Damaged -= HandleDamaged;
         }
 
+        // Gerçek hız verilir: blend tree yavaş yürüyüş ile koşu arasını kendisi harmanlar.
         private void Update()
         {
-            animator.SetFloat(AnimatorParameters.Speed, brain.Follower.IsMoving ? 1f : 0f);
+            animator.SetFloat(AnimatorParameters.Speed, brain.Follower.CurrentSpeed, 0.12f, Time.deltaTime);
+            animator.SetBool(AnimatorParameters.Stunned, brain.IsDisrupted);
         }
 
         private void HandleAttacked() => animator.SetTrigger(AnimatorParameters.Attack);

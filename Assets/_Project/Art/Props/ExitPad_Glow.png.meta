@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 64033819062f9e448bc5159500055fe2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8430915942653219930
+    second: ExitPad_Glow_0
+  - first:
+      213: 1175675114504286760
+    second: ExitPad_Glow_1
+  - first:
+      213: 4210026661760978347
+    second: ExitPad_Glow_2
+  - first:
+      213: -3576381267784429197
+    second: ExitPad_Glow_3
+  - first:
+      213: -4815393453466031157
+    second: ExitPad_Glow_4
+  - first:
+      213: 5525604602390484999
+    second: ExitPad_Glow_5
+  - first:
+      213: 6469809214312435147
+    second: ExitPad_Glow_6
+  - first:
+      213: 6472181125617230798
+    second: ExitPad_Glow_7
+  - first:
+      213: 5861039053887976262
+    second: ExitPad_Glow_8
+  - first:
+      213: -6118766083475706654
+    second: ExitPad_Glow_9
+  - first:
+      213: -5312071872843084381
+    second: ExitPad_Glow_10
+  - first:
+      213: -7701468813211695162
+    second: ExitPad_Glow_11
+  - first:
+      213: 9216865068003940686
+    second: ExitPad_Glow_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ExitPad_Glow_0
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 342
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54d5058161a00570800000000000000
+      internalID: 8430915942653219930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 405
+        width: 82
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8227b43a946d05010800000000000000
+      internalID: 1175675114504286760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 405
+        width: 82
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: badcf2571f40d6a30800000000000000
+      internalID: 4210026661760978347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 342
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37119587f242e5ec0800000000000000
+      internalID: -3576381267784429197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_4
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 251
+        width: 34
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb6a68ca294c2db0800000000000000
+      internalID: -4815393453466031157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_5
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 137
+        width: 246
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7089fb62c14eeac40800000000000000
+      internalID: 5525604602390484999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 251
+        width: 34
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd44afa33169c950800000000000000
+      internalID: 6469809214312435147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_7
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 153
+        width: 34
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec32762517ec1d950800000000000000
+      internalID: 6472181125617230798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_8
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 153
+        width: 34
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6433fa567f7965150800000000000000
+      internalID: 5861039053887976262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_9
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 78
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ece8ba6aa6c51ba0800000000000000
+      internalID: -6118766083475706654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_10
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 47
+        width: 82
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad08d5b6cab746b0800000000000000
+      internalID: -5312071872843084381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_11
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 47
+        width: 82
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c784c32be2ee1590800000000000000
+      internalID: -7701468813211695162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExitPad_Glow_12
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 78
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49d41142f1e8ef70800000000000000
+      internalID: 9216865068003940686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ExitPad_Glow_0: 8430915942653219930
+      ExitPad_Glow_1: 1175675114504286760
+      ExitPad_Glow_10: -5312071872843084381
+      ExitPad_Glow_11: -7701468813211695162
+      ExitPad_Glow_12: 9216865068003940686
+      ExitPad_Glow_2: 4210026661760978347
+      ExitPad_Glow_3: -3576381267784429197
+      ExitPad_Glow_4: -4815393453466031157
+      ExitPad_Glow_5: 5525604602390484999
+      ExitPad_Glow_6: 6469809214312435147
+      ExitPad_Glow_7: 6472181125617230798
+      ExitPad_Glow_8: 5861039053887976262
+      ExitPad_Glow_9: -6118766083475706654
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
