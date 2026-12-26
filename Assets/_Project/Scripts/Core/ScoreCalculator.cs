@@ -11,7 +11,7 @@ namespace VaultSignal
         private const int AlertPenalty = 350;
         private const int DamagePenalty = 150;
         private const int RetryPenalty = 500;
-        private const float ParTime = 420f;      // Bu süreden hızlı bitirene bonus (sn)
+        private const float ParTime = 720f;      // Bu süreden hızlı bitirene bonus (sn)
         private const int PointsPerSecond = 8;
 
         public static int GetScore(RunStats stats, float difficultyMultiplier)
@@ -27,8 +27,8 @@ namespace VaultSignal
         public static string GetRank(int score, RunStats stats)
         {
             if (stats.alerts == 0 && stats.retries == 0) return "S";
-            if (score >= 7500) return "A";
-            if (score >= 5500) return "B";
+            if (score >= 8500) return "A";
+            if (score >= 6000) return "B";
             return score >= 3500 ? "C" : "D";
         }
 

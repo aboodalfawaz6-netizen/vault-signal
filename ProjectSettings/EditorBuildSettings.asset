@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Sector_02.unity
     guid: fc94b162aae2b824eb25248f4fc32a58
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sector_03.unity
+    guid: a73ce7576fa5e3c469c06e7a0f6e7692
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sector_04.unity
+    guid: e061055d5eb47de4cbc8a29dba05a51c
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
