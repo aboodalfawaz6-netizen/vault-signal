@@ -6,6 +6,8 @@ Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Yeraltı kasasına sız, çeki
 
 **Hazırlayanlar:** abdulatif favaz, Mert Erten
 
+**Oynanış videosu (seslendirmeli, 2:42):** [Videoyu aç](Docs/VaultSignal_Oynanis_Videosu_Seslendirmeli.mp4)
+
 ![Ana menü](Docs/menu.jpg)
 
 | Yapay zekâ görünümü (F1) | Ekip hâlinde saldırı | Drone nişan alıyor |
