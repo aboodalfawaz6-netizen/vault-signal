@@ -10,9 +10,9 @@ Yukarıdan bakışlı, 2D gizlilik-aksiyon oyunu. Yeraltı kasasına sız, çeki
 
 ![Ana menü](Docs/menu.jpg)
 
-| Yapay zekâ görünümü (F1) | Ekip hâlinde saldırı | Drone nişan alıyor |
+| Düşman görüşü ve yolu (F1) | Ekip hâlinde saldırı | Drone nişan alıyor |
 |---|---|---|
-| ![YZ görünümü](Docs/yapay-zeka.jpg) | ![Ekip](Docs/ekip.jpg) | ![Drone](Docs/drone.jpg) |
+| ![Düşman görüşü](Docs/dusman-gorusu.jpg) | ![Ekip](Docs/ekip.jpg) | ![Drone](Docs/drone.jpg) |
 
 | Sektör 3: Laboratuvar | Sektör 4: Ana Kasa |
 |---|---|
